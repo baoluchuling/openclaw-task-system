@@ -1,0 +1,43 @@
+name: release-plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build tarball/zip
+        run: |
+          set -e
+          VERSION="${GITHUB_REF_NAME}"
+          TGZ="task-system-${VERSION}.tgz"
+          ZIP="task-system-${VERSION}.zip"
+
+          tar -czf "$TGZ" \
+            --exclude-vcs \
+            --exclude='.github' \
+            .
+
+          zip -r "$ZIP" . \
+            -x '.git/*' \
+            -x '.github/*'
+
+          sha256sum "$TGZ" "$ZIP" > SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            task-system-*.tgz
+            task-system-*.zip
+            SHA256SUMS.txt
+          generate_release_notes: true
