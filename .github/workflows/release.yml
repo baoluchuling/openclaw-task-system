@@ -22,10 +22,7 @@ jobs:
           TGZ="task-system-${VERSION}.tgz"
           ZIP="task-system-${VERSION}.zip"
 
-          tar -czf "$TGZ" \
-            --exclude-vcs \
-            --exclude='.github' \
-            .
+          tar -czf "$TGZ" --exclude-vcs --exclude='.github' --warning=no-file-changed --ignore-failed-read .
 
           zip -r "$ZIP" . \
             -x '.git/*' \
