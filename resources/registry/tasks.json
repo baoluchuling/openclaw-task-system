@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "updatedAt": 1772772408610,
+  "tasks": {
+    "20260306-124213-task": {
+      "taskId": "20260306-124213-task",
+      "status": "queued",
+      "createdAtMs": 1772772133665,
+      "updatedAtMs": 1772772133665,
+      "runnerCronJobId": "0a0d1449-e6cd-4ef1-a358-926329329335",
+      "monitorCronJobId": "efa0ba07-234b-484f-8a18-df947e591716"
+    },
+    "20260306-124228-task": {
+      "taskId": "20260306-124228-task",
+      "status": "done",
+      "createdAtMs": 1772772148784,
+      "updatedAtMs": 1772772408610,
+      "runnerCronJobId": "0a0d1449-e6cd-4ef1-a358-926329329335",
+      "monitorCronJobId": "efa0ba07-234b-484f-8a18-df947e591716"
+    }
+  },
+  "system": {
+    "runnerCronJobId": "0a0d1449-e6cd-4ef1-a358-926329329335",
+    "monitorCronJobId": "efa0ba07-234b-484f-8a18-df947e591716"
+  }
+}

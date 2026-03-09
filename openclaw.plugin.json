@@ -1,0 +1,11 @@
+{
+  "id": "task-system",
+  "name": "Task System",
+  "description": "Background large-task system: tasks/ registry + cron runner/monitor bootstrap.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "taskId": "",
+  "status": "queued",
+  "createdAt": null,
+  "updatedAt": null,
+  "currentStepIndex": 0,
+  "attempts": {},
+  "artifacts": {
+    "sources": [],
+    "interim": [],
+    "final": []
+  },
+  "lastRun": {
+    "at": null,
+    "note": null
+  },
+  "errors": []
+}

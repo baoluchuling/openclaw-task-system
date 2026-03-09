@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "taskId": "",
+  "name": "",
+  "goal": "",
+  "deliverables": [
+    {
+      "id": "final",
+      "name": "Final deliverable",
+      "path": "artifacts/final/final.md",
+      "acceptance": ["File exists", "Includes required sections"]
+    }
+  ],
+  "sources": [],
+  "notify": {
+    "channel": "feishu",
+    "to": "user:ou_7071959d4ad55f5ce0be1d83f6616663",
+    "mode": "message"
+  },
+  "steps": [
+    {
+      "id": "compile",
+      "name": "Compile task plan",
+      "requiresLLM": true,
+      "modelTier": "default",
+      "inputs": [],
+      "actions": ["Create structured outline", "Define step acceptance"],
+      "artifacts": ["artifacts/interim/outline.md"],
+      "acceptance": ["Outline created"],
+      "resumeKey": "outline_v1"
+    },
+    {
+      "id": "execute",
+      "name": "Execute steps",
+      "requiresLLM": true,
+      "modelTier": "default",
+      "inputs": ["artifacts/interim/outline.md"],
+      "actions": ["Draft deliverable"],
+      "artifacts": ["artifacts/final/final.md"],
+      "acceptance": ["Final file created"],
+      "resumeKey": "final_v1"
+    },
+    {
+      "id": "accept",
+      "name": "Acceptance + wrap-up",
+      "requiresLLM": true,
+      "modelTier": "cheap",
+      "inputs": ["artifacts/final/final.md"],
+      "actions": ["Run acceptance checklist", "Write completion note"],
+      "artifacts": ["artifacts/final/acceptance.md"],
+      "acceptance": ["Acceptance checklist written"],
+      "resumeKey": "acceptance_v1"
+    }
+  ]
+}
